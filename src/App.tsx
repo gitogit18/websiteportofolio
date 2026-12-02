@@ -235,6 +235,16 @@ function App() {
                 <span>SwiftUI</span>
                 <span>Xcode</span>
               </div>
+              <a
+                href="https://github.com/gitogit18/jejakin"
+                target="_blank"
+                rel="noreferrer"
+                className="project-github"
+              >
+                <FaGithub size={16} />
+                View Repository
+                <ArrowUpRight size={15} />
+              </a>
             </div>
           </article>
 
@@ -388,6 +398,16 @@ function App() {
                 <span>TypeScript</span>
                 <span>Vite</span>
               </div>
+              <a
+                href="https://github.com/gitogit18/NextPosLite"
+                target="_blank"
+                rel="noreferrer"
+                className="project-github"
+              >
+                <FaGithub size={16} />
+                View Repository
+                <ArrowUpRight size={15} />
+              </a>
             </div>
           </article>
 
