@@ -1,25 +1,34 @@
 @import "tailwindcss";
 
-:root {
-  font-family: Inter, sans-serif;
 
-  color: #F4F4F5;
-  background: #09090B;
+:root {
+  font-family: Inter, system-ui, sans-serif;
+
+  /* Backgrounds */
+  --color-background: #080B12;
+  --color-surface: #151B2B;
+  --color-surface-hover: #1D263A;
+
+  /* Brand colors */
+  --color-primary: #6D8CFF;
+  --color-primary-hover: #8BA4FF;
+  --color-secondary: #A9B9FF;
+  --color-lavender: #B6A0E8;
+
+  /* Typography */
+  --color-text: #F1F3FA;
+  --color-muted: #9BA5BA;
+
+  /* Borders */
+  --color-border: #29334A;
+
+  color: var(--color-text);
+  background: var(--color-background);
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-
-  --color-background: #09090B;
-  --color-surface: #18181B;
-  --color-surface-light: #27272A;
-
-  --color-primary: #A78BFA;
-  --color-primary-hover: #8B5CF6;
-
-  --color-text: #F4F4F5;
-  --color-muted: #A1A1AA;
-  --color-border: #27272A;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
@@ -35,10 +44,23 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: var(--color-background);
-  color: var(--color-text);
 }
 
-button,
 a {
+  color: inherit;
+}
+
+button {
   font: inherit;
 }
+
+::selection {
+  background: #6D8CFF;
+  color: #080B12;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
