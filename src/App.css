@@ -466,24 +466,6 @@
 }
 
 
-/* Ambient background atmosphere */
-
-.hero-section::before {
-  content: "";
-  position: absolute;
-  top: 12%;
-  left: 5%;
-  width: 380px;
-  height: 380px;
-  background: radial-gradient(
-    circle,
-    #6D8CFF12 0%,
-    transparent 70%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
 .hero-decoration::after {
   content: "";
   position: absolute;
