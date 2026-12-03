@@ -1,11 +1,11 @@
 
 import { useState } from 'react'
+import Navbar from './components/Navbar'
+import CreativePortfolio from './components/CreativePortfolio'
 
 import {
   ArrowDown,
   ArrowUpRight,
-  Menu,
-  X,
   Mail,
 } from 'lucide-react'
 
@@ -17,53 +17,21 @@ import {
 import './App.css'
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
-
-  const navigation = [
-    { label: 'Home', href: '#home' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
-  ]
+  const [isCreative, setIsCreative] = useState(false)
 
   return (
-    <main>
-      {/* Navigation */}
-      <header className="navbar">
-        <a href="#home" className="brand">
-          anggit<span>.</span>
-        </a>
+    <div className="portfolio-shell">
+      <Navbar
+        isCreative={isCreative}
+        onTogglePortfolio={() => setIsCreative((prev) => !prev)}
+      />
 
-        <nav className={`nav-links ${menuOpen ? 'active' : ''}`}>
-          {navigation.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
+      <div className="book-scene">
+        <div className={`book ${isCreative ? 'is-flipped' : ''}`}>
 
-        <a
-          href="https://www.linkedin.com/in/anggitosulistyo"
-          target="_blank"
-          rel="noreferrer"
-          className="nav-contact"
-        >
-          Let's Connect <ArrowUpRight size={16} />
-        </a>
-
-        <button
-          className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </header>
+          {/* FRONT: Developer Portfolio */}
+          <div className="book-face book-front">
+            <main>
 
       {/* Hero Section */}
       <section className="hero-section" id="home">
@@ -859,8 +827,18 @@ function App() {
           <a href="#home">BACK TO TOP ↑</a>
         </footer>
       </section>
+            </main>
+          </div>
 
-    </main>
+          {/* BACK: Creative Portfolio */}
+          <div className="book-face book-back">
+            <CreativePortfolio
+            />
+          </div>
+
+        </div>
+      </div>
+    </div>
   )
 }
 
