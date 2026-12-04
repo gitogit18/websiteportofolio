@@ -1960,11 +1960,42 @@
   color: #181323;
 }
 
+
+/* MOBILE NAVIGATION ACTIONS */
+
+.nav-mobile-actions {
+  display: none;
+}
+
 @media (max-width: 768px) {
   .nav-actions {
     display: none;
   }
+
+  .nav-mobile-actions {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .nav-mobile-actions .nav-creative {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 16px;
+  }
+
+  .nav-mobile-actions .nav-contact {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    margin: 0;
+    padding: 14px 16px;
+  }
 }
+
 
 
 /* =========================================
