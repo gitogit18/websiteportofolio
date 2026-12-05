@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Navbar from './components/Navbar'
 import CreativePortfolio from './components/CreativePortfolio'
 
@@ -18,6 +18,39 @@ import './App.css'
 
 function App() {
   const [isCreative, setIsCreative] = useState(false)
+
+  // Replay the reveal animation whenever a marked element enters the viewport.
+  // Removing the class on exit resets the element for the next scroll into view.
+  useEffect(() => {
+    const revealElements = document.querySelectorAll<HTMLElement>(
+      '.book-front [data-scroll-reveal]'
+    )
+
+    if (!('IntersectionObserver' in window)) {
+      revealElements.forEach((element) => element.classList.add('is-revealed'))
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed')
+          } else {
+            entry.target.classList.remove('is-revealed')
+          }
+        })
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px',
+      }
+    )
+
+    revealElements.forEach((element) => observer.observe(element))
+
+    return () => observer.disconnect()
+  }, [isCreative])
 
   return (
     <div className="portfolio-shell">
@@ -165,7 +198,7 @@ function App() {
         <div className="project-grid">
 
           {/* JejakIn */}
-          <article className="project-card project-jejakin">
+          <article className="project-card project-jejakin" data-scroll-reveal>
             <div className="project-visual">
               <span className="project-number">01 / IOS DEVELOPMENT</span>
               <div className="project-art jejakin-art">
@@ -217,7 +250,7 @@ function App() {
           </article>
 
           {/* Focusly */}
-          <article className="project-card project-focusly">
+          <article className="project-card project-focusly" data-scroll-reveal>
             <div className="project-visual">
               <span className="project-number">02 / CROSS-PLATFORM</span>
               <div className="project-art focusly-art">
@@ -267,7 +300,7 @@ function App() {
           </article>
 
           {/* ARKana */}
-          <article className="project-card project-arkana">
+          <article className="project-card project-arkana" data-scroll-reveal>
             <div className="project-visual">
               <span className="project-number">03 / AUGMENTED REALITY</span>
               <div className="project-art arkana-art">
@@ -321,7 +354,7 @@ function App() {
           </article>
 
           {/* NextPosLite */}
-          <article className="project-card project-nextpos">
+          <article className="project-card project-nextpos" data-scroll-reveal>
             <div className="project-visual">
               <span className="project-number">04 / WEB DEVELOPMENT</span>
               <div className="project-art nextpos-art">
@@ -381,7 +414,7 @@ function App() {
 
         </div>
 
-        <div className="projects-footer">
+        <div className="projects-footer" data-scroll-reveal>
           <span>MORE IDEAS. MORE THINGS TO BUILD.</span>
           <a
             href="https://github.com/gitogit18"
@@ -397,7 +430,7 @@ function App() {
       {/* About & Developer Journey */}
       <section className="journey-section" id="about">
 
-        <div className="journey-heading">
+        <div className="journey-heading" data-scroll-reveal>
           <span className="section-eyebrow">BEHIND THE CODE</span>
           <h2>
             My journey as a <span>developer.</span>
@@ -412,7 +445,7 @@ function App() {
 
           {/* LEFT: PERSONAL INTRODUCTION */}
           <aside className="journey-intro">
-            <div className="intro-sticky">
+            <div className="intro-sticky" data-scroll-reveal>
               <div className="intro-avatar">
                 <span>A.</span>
               </div>
@@ -453,7 +486,7 @@ function App() {
           <div className="journey-timeline">
 
             {/* 01 */}
-            <article className="timeline-item">
+            <article className="timeline-item" data-scroll-reveal>
               <div className="timeline-marker">
                 <span>01</span>
               </div>
@@ -484,7 +517,7 @@ function App() {
             </article>
 
             {/* 02 */}
-            <article className="timeline-item">
+            <article className="timeline-item" data-scroll-reveal>
               <div className="timeline-marker">
                 <span>02</span>
               </div>
@@ -546,7 +579,7 @@ function App() {
             </article>
 
             {/* 03 */}
-            <article className="timeline-item">
+            <article className="timeline-item" data-scroll-reveal>
               <div className="timeline-marker">
                 <span>03</span>
               </div>
@@ -598,7 +631,7 @@ function App() {
             </article>
 
             {/* 04 */}
-            <article className="timeline-item">
+            <article className="timeline-item" data-scroll-reveal>
               <div className="timeline-marker">
                 <span>04</span>
               </div>
@@ -650,7 +683,7 @@ function App() {
             </article>
 
             {/* 05 */}
-            <article className="timeline-item timeline-last">
+            <article className="timeline-item timeline-last" data-scroll-reveal>
               <div className="timeline-marker">
                 <span>05</span>
               </div>
@@ -681,7 +714,7 @@ function App() {
 
         {/* TECHNICAL SKILLS */}
         <div className="skills-section" id="skills">
-          <div className="skills-heading">
+          <div className="skills-heading" data-scroll-reveal>
             <span className="section-eyebrow">
               MY TOOLKIT
             </span>
@@ -693,7 +726,7 @@ function App() {
           </div>
 
           <div className="skills-grid">
-            <div className="skill-card">
+            <div className="skill-card" data-scroll-reveal>
               <span className="skill-number">01</span>
               <h3>Mobile Development</h3>
               <div className="skill-tags">
@@ -705,7 +738,7 @@ function App() {
               </div>
             </div>
 
-            <div className="skill-card">
+            <div className="skill-card" data-scroll-reveal>
               <span className="skill-number">02</span>
               <h3>Web Development</h3>
               <div className="skill-tags">
@@ -717,7 +750,7 @@ function App() {
               </div>
             </div>
 
-            <div className="skill-card">
+            <div className="skill-card" data-scroll-reveal>
               <span className="skill-number">03</span>
               <h3>Backend & Database</h3>
               <div className="skill-tags">
@@ -728,7 +761,7 @@ function App() {
               </div>
             </div>
 
-            <div className="skill-card">
+            <div className="skill-card" data-scroll-reveal>
               <span className="skill-number">04</span>
               <h3>Tools & Other Technologies</h3>
               <div className="skill-tags">
@@ -746,7 +779,7 @@ function App() {
 
       {/* Contact Section */}
       <section className="contact-section" id="contact">
-        <div className="contact-terminal">
+        <div className="contact-terminal" data-scroll-reveal>
 
           <div className="terminal-header">
             <div className="terminal-controls">
@@ -821,7 +854,7 @@ function App() {
           </div>
         </div>
 
-        <footer className="portfolio-footer">
+        <footer className="portfolio-footer" data-scroll-reveal>
           <a href="#home">anggit<span>.</span></a>
           <p>© 2026 ANGGIT. DESIGNED & BUILT WITH CURIOSITY.</p>
           <a href="#home">BACK TO TOP ↑</a>

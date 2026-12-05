@@ -2170,3 +2170,49 @@
   }
 }
 
+
+
+/* =========================================
+   SCROLL REVEAL — DEVELOPER PORTFOLIO
+   Subtle, repeatable entrance for selected content
+========================================= */
+
+.book-front [data-scroll-reveal] {
+  opacity: 0;
+  translate: 0 16px;
+  transition:
+    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, translate;
+}
+
+.book-front [data-scroll-reveal].is-revealed {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* A restrained stagger gives project and skill grids a natural rhythm. */
+.project-grid [data-scroll-reveal]:nth-child(2),
+.skills-grid [data-scroll-reveal]:nth-child(2) {
+  transition-delay: 90ms;
+}
+
+.project-grid [data-scroll-reveal]:nth-child(3),
+.skills-grid [data-scroll-reveal]:nth-child(3) {
+  transition-delay: 160ms;
+}
+
+.project-grid [data-scroll-reveal]:nth-child(4),
+.skills-grid [data-scroll-reveal]:nth-child(4) {
+  transition-delay: 230ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-front [data-scroll-reveal],
+  .book-front [data-scroll-reveal].is-revealed {
+    opacity: 1;
+    translate: none;
+    transition: none;
+    will-change: auto;
+  }
+}
