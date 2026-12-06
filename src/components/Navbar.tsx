@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowUpRight, Menu, X } from 'lucide-react'
+import '../styles/navbar.css'
 
 interface NavbarProps {
   isCreative: boolean

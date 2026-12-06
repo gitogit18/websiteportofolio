@@ -1,0 +1,56 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  --color-background: #080B12;
+  --color-surface: #151B2B;
+  --color-surface-hover: #1D263A;
+  --color-primary: #6D8CFF;
+  --color-primary-hover: #8BA4FF;
+  --color-secondary: #A9B9FF;
+  --color-lavender: #B6A0E8;
+  --color-text: #F1F3FA;
+  --color-muted: #9BA5BA;
+  --color-border: #29334A;
+  color: var(--color-text);
+  background: var(--color-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--color-background);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: #6D8CFF;
+  color: #080B12;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+#root {
+  min-height: 100vh;
+}

@@ -1,0 +1,472 @@
+/* =========================================
+   DEVELOPER JOURNEY
+========================================= */
+
+.journey-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 110px 32px;
+}
+
+.journey-heading {
+  max-width: 650px;
+  margin-bottom: 70px;
+}
+
+.journey-heading h2,
+.skills-heading h2 {
+  margin: 18px 0;
+  color: var(--color-text);
+  font-size: clamp(38px, 5vw, 56px);
+  letter-spacing: -2.5px;
+  line-height: 1.1;
+}
+
+.journey-heading h2 span,
+.skills-heading h2 span {
+  color: var(--color-primary);
+}
+
+.journey-heading > p,
+.skills-heading > p {
+  max-width: 510px;
+  color: var(--color-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* MAIN LAYOUT */
+
+.journey-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 90px;
+  align-items: start;
+}
+
+/* PERSONAL INTRODUCTION */
+
+.journey-intro {
+  min-width: 0;
+}
+
+.intro-sticky {
+  position: sticky;
+  top: 100px;
+  padding: 28px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    #151F36,
+    #101522
+  );
+}
+
+.intro-avatar {
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 26px;
+  border: 1px solid #6D8CFF55;
+  border-radius: 18px;
+  background: #6D8CFF18;
+}
+
+.intro-avatar span {
+  color: var(--color-primary);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.intro-label {
+  color: var(--color-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.intro-sticky h3 {
+  margin: 15px 0;
+  color: var(--color-text);
+  font-size: 29px;
+  letter-spacing: -1px;
+}
+
+.intro-sticky h3 span {
+  color: var(--color-primary);
+}
+
+.intro-sticky > p {
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 13px 0;
+}
+
+.intro-interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.intro-interests span {
+  padding: 8px 10px;
+  color: #A9B9FF;
+  background: #6D8CFF12;
+  border: 1px solid #6D8CFF25;
+  border-radius: 5px;
+  font-size: 10px;
+}
+
+.intro-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 30px;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* TIMELINE STRUCTURE */
+
+.journey-timeline {
+  position: relative;
+  padding-left: 38px;
+}
+
+.journey-timeline::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  bottom: 32px;
+  left: 15px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    #6D8CFF,
+    #6D8CFF55 65%,
+    transparent
+  );
+}
+
+.timeline-item {
+  position: relative;
+  padding-bottom: 48px;
+}
+
+.timeline-last {
+  padding-bottom: 0;
+}
+
+/* TIMELINE MARKERS */
+
+.timeline-marker {
+  position: absolute;
+  top: 0;
+  left: -38px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #6D8CFF88;
+  border-radius: 50%;
+  background: #111A2C;
+  box-shadow: 0 0 20px #6D8CFF20;
+  z-index: 2;
+}
+
+.timeline-marker span {
+  color: #A9B9FF;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* TIMELINE CONTENT */
+
+.timeline-content {
+  padding: 25px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: #111827;
+  transition:
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.timeline-content:hover {
+  border-color: #6D8CFF77;
+  transform: translateX(4px);
+}
+
+.timeline-category {
+  color: var(--color-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.timeline-content h3 {
+  margin: 13px 0 8px;
+  color: var(--color-text);
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+
+.timeline-organization {
+  display: block;
+  color: #A9B9FF;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.timeline-content > p {
+  margin: 17px 0;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+/* TIMELINE TAGS */
+
+.timeline-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.timeline-tags span {
+  padding: 7px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  color: #A9B9FF;
+  font-size: 9px;
+}
+
+/* EXPERIENCE HIGHLIGHT */
+
+.timeline-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 20px;
+  padding: 15px;
+  border-left: 2px solid var(--color-primary);
+  background: #6D8CFF0D;
+}
+
+.timeline-highlight strong {
+  color: var(--color-primary);
+  font-size: 22px;
+}
+
+.timeline-highlight span {
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+/* SECOND EXPERIENCE CARD */
+
+.timeline-secondary {
+  margin-top: 20px;
+  background: #151B2B;
+}
+
+/* TECHNOLOGY EXPLORATION */
+
+.technology-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.technology-list > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #080B121C;
+}
+
+.technology-list strong {
+  color: var(--color-text);
+  font-size: 11px;
+}
+
+.technology-list small {
+  color: var(--color-muted);
+  font-size: 9px;
+}
+
+.technology-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-bottom: 5px;
+}
+
+.technology-dot.blue {
+  background: #6D8CFF;
+}
+
+.technology-dot.purple {
+  background: #B6A0E8;
+}
+
+.technology-dot.green {
+  background: #86DDB4;
+}
+
+.technology-dot.orange {
+  background: #E8AE7B;
+}
+
+/* PROJECT REFERENCES */
+
+.timeline-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.timeline-projects a {
+  display: grid;
+  grid-template-columns: 85px 1fr 16px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 7px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.timeline-projects a:hover {
+  background: #6D8CFF12;
+}
+
+.timeline-projects strong {
+  color: var(--color-text);
+  font-size: 11px;
+}
+
+.timeline-projects span {
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.timeline-projects svg {
+  color: var(--color-primary);
+}
+
+/* FUTURE MILESTONE */
+
+.timeline-future {
+  border-color: #6D8CFF55;
+  background: linear-gradient(
+    135deg,
+    #151F36,
+    #111827
+  );
+}
+
+.future-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 15px;
+  padding: 9px 12px;
+  border: 1px solid #86DDB433;
+  border-radius: 6px;
+  color: #86DDB4;
+  background: #86DDB40D;
+  font-size: 10px;
+}
+
+.future-indicator span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #86DDB4;
+  box-shadow: 0 0 10px #86DDB4;
+}
+
+@media (max-width: 900px) {
+  .journey-layout {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .intro-sticky {
+    position: relative;
+    top: auto;
+  }
+
+  .journey-intro {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 600px) {
+  .journey-section {
+    padding: 80px 20px;
+  }
+
+  .journey-heading {
+    margin-bottom: 45px;
+  }
+
+  .journey-heading h2 {
+    font-size: 39px;
+  }
+
+  .journey-timeline {
+    padding-left: 32px;
+  }
+
+  .journey-timeline::before {
+    left: 12px;
+  }
+
+  .timeline-marker {
+    left: -32px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .timeline-marker span {
+    font-size: 8px;
+  }
+
+  .timeline-content {
+    padding: 19px;
+  }
+
+  .timeline-content h3 {
+    font-size: 18px;
+  }
+
+  .technology-list {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .timeline-projects a {
+    grid-template-columns: 75px 1fr 14px;
+    gap: 6px;
+  }
+
+  .timeline-projects span {
+    font-size: 9px;
+  }
+}
