@@ -2,7 +2,7 @@ import '../styles/skills.css'
 
 function Skills() {
   return (
-    <div className="skills-section" id="skills">
+    <section className="skills-section" id="skills">
           <div className="skills-heading" data-scroll-reveal>
             <span className="section-eyebrow">
               MY TOOLKIT
@@ -62,7 +62,7 @@ function Skills() {
               </div>
             </div>
           </div>
-        </div>
+    </section>
 
 
   )

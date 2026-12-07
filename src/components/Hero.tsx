@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { FaGithub, FaLinkedin } from 'react-icons/fa6'
 import '../styles/hero.css'
 
@@ -107,12 +107,6 @@ function Hero() {
 
           </div>
         </div>
-
-        {/* Scroll Indicator */}
-        <a href="#projects" className="scroll-indicator">
-          <ArrowDown size={16} />
-          SCROLL TO EXPLORE
-        </a>
 
       </section>
 

@@ -5,7 +5,7 @@
 .contact-section {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 100px 32px 35px;
+  padding: 64px 32px 35px;
 }
 
 .contact-terminal {
@@ -189,7 +189,7 @@
 
 @media (max-width: 600px) {
   .contact-section {
-    padding: 75px 20px 25px;
+    padding: 48px 20px 25px;
   }
 
   .terminal-body {

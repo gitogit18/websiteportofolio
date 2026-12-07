@@ -4,9 +4,9 @@
 
 .hero-section {
   max-width: 1200px;
-  min-height: calc(100vh - 85px);
+  min-height: 0;
   margin: 0 auto;
-  padding: 100px 32px 80px;
+  padding: 56px 32px 36px;
 
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -315,10 +315,10 @@
 
   .hero-section {
     min-height: auto;
-    padding: 85px 24px 100px;
+  padding: 56px 24px 36px;
 
     grid-template-columns: 1fr;
-    gap: 65px;
+    gap: 36px;
   }
 
   .hero-content h1 {
@@ -348,10 +348,6 @@
     height: 240px;
   }
 
-  .scroll-indicator {
-    bottom: 30px;
-    left: 24px;
-  }
 }
 
 @media (max-width: 420px) {
