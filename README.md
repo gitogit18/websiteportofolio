@@ -1,75 +1,74 @@
-# React + TypeScript + Vite
+# Anggit Sulistyo — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal portfolio for Anggit Sulistyo, built with React, TypeScript, and Vite. It presents software development projects, experience, skills, and a creative portfolio view with an animated book transition.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Developer portfolio with project, about, skills, and contact sections
+- Toggleable creative portfolio view
+- Responsive layout and scroll reveal effects
+- SEO and social sharing metadata in `index.html`
 
-## React Compiler
+## Tech stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- TypeScript 6
+- Vite 8
+- Tailwind CSS 4 (Vite plugin)
+- Lucide and React Icons
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Requirements
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js compatible with the installed Vite version
+- npm
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Install and run locally
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Vite prints the local development URL in the terminal (usually `http://localhost:5173`).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Available scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite development server with hot reload |
+| `npm run build` | Type-check the project and create a production build in `dist/` |
+| `npm run preview` | Serve the production build locally for review |
+| `npm run lint` | Run ESLint across the project |
 
+## Project structure
+
+```text
+src/
+├── components/   # Page sections and navigation
+├── data/         # Skills and project data
+├── hooks/        # Shared React hooks
+├── styles/       # Component and layout styles
+├── App.tsx       # Portfolio views and page composition
+└── main.tsx      # React application entry point
+public/           # Static assets served from the site root
 ```
+
+## Production build
+
+Create and preview a production build locally:
+
+```bash
+npm run build
+npm run preview
+```
+
+The generated static site is in `dist/`. Deploy that directory to a static hosting provider configured to serve a single-page Vite app. No hosting provider or deployment workflow is configured in this repository.
+
+## Updating portfolio content
+
+- Project cards are currently authored in `src/components/Projects.tsx`; related project data is also collected in `src/data/projects.ts`.
+- Skills are displayed in `src/components/Skills.tsx`, with data in `src/data/skills.ts`.
+- Page title, description, theme color, and social sharing metadata live in `index.html`.
+- Static images and icons live in `public/` and `src/assets/`.
