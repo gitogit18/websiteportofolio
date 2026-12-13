@@ -177,16 +177,37 @@
    Subtle, repeatable entrance for selected content
 ========================================= */
 
-.book-front [data-scroll-reveal] {
+.book-front [data-scroll-reveal],
+.book-back [data-scroll-reveal] {
   opacity: 0;
-  translate: 0 16px;
+  translate: 0 18px;
   transition:
-    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    translate 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 420ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
   will-change: opacity, translate;
 }
 
-.book-front [data-scroll-reveal].is-revealed {
+.book-front [data-scroll-reveal].is-revealed,
+.book-back [data-scroll-reveal].is-revealed {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Text wipes upward just after its containing block starts to appear. */
+.book-front [data-scroll-reveal] :is(h1, h2, h3, p),
+.book-back [data-scroll-reveal] :is(h1, h2, h3, p) {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  translate: 0 10px;
+  transition:
+    clip-path 520ms cubic-bezier(0.2, 0.8, 0.2, 1) 55ms,
+    opacity 360ms ease 55ms,
+    translate 420ms cubic-bezier(0.2, 0.8, 0.2, 1) 55ms;
+}
+
+.book-front [data-scroll-reveal].is-revealed :is(h1, h2, h3, p),
+.book-back [data-scroll-reveal].is-revealed :is(h1, h2, h3, p) {
+  clip-path: inset(0);
   opacity: 1;
   translate: 0 0;
 }
@@ -207,11 +228,26 @@
   transition-delay: 230ms;
 }
 
+.creative-work-grid [data-scroll-reveal]:nth-child(2) {
+  transition-delay: 75ms;
+}
+
+.creative-work-grid [data-scroll-reveal]:nth-child(3) {
+  transition-delay: 150ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .book-front [data-scroll-reveal],
-  .book-front [data-scroll-reveal].is-revealed {
+  .book-front [data-scroll-reveal].is-revealed,
+  .book-back [data-scroll-reveal],
+  .book-back [data-scroll-reveal].is-revealed,
+  .book-front [data-scroll-reveal] :is(h1, h2, h3, p),
+  .book-back [data-scroll-reveal] :is(h1, h2, h3, p),
+  .book-front [data-scroll-reveal].is-revealed :is(h1, h2, h3, p),
+  .book-back [data-scroll-reveal].is-revealed :is(h1, h2, h3, p) {
     opacity: 1;
     translate: none;
+    clip-path: none;
     transition: none;
     will-change: auto;
   }

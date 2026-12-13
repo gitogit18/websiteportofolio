@@ -2,8 +2,9 @@ import { useEffect } from 'react'
 
 function useScrollReveal(isCreative: boolean) {
   useEffect(() => {
+    const activeFace = isCreative ? '.book-back' : '.book-front'
     const revealElements = document.querySelectorAll<HTMLElement>(
-      '.book-front [data-scroll-reveal]'
+      `${activeFace} [data-scroll-reveal]`
     )
 
     if (!('IntersectionObserver' in window)) {
@@ -22,8 +23,8 @@ function useScrollReveal(isCreative: boolean) {
         })
       },
       {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.16,
+        rootMargin: '0px 0px -48px 0px',
       }
     )
 
