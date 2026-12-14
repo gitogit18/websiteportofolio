@@ -129,6 +129,118 @@
   --project-muted: #A69AD2;
 }
 
+.project-applytrack {
+  --project-background: #172923;
+  --project-accent: #A8E6C1;
+  --project-muted: #83B99A;
+}
+
+.applytrack-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 100%, #37614b66, transparent 62%);
+}
+
+.applytrack-board {
+  position: relative;
+  z-index: 1;
+  width: min(62%, 280px);
+  padding: 17px;
+  border: 1px solid #a8e6c13b;
+  border-radius: 10px;
+  background: #101b17;
+  box-shadow: 0 18px 42px #00000055;
+  transform: rotate(-3deg);
+}
+
+.applytrack-board-heading,
+.applytrack-row {
+  display: flex;
+  align-items: center;
+}
+
+.applytrack-board-heading {
+  justify-content: space-between;
+  margin-bottom: 14px;
+  color: var(--project-muted);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.applytrack-board-count {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--project-accent);
+  background: #a8e6c119;
+}
+
+.applytrack-row {
+  gap: 9px;
+  min-height: 34px;
+  border-top: 1px solid #ffffff0d;
+}
+
+.applytrack-row > span {
+  width: 35%;
+  height: 5px;
+  border-radius: 5px;
+  background: #ffffff24;
+}
+
+.applytrack-row > b {
+  margin-left: auto;
+  color: var(--project-muted);
+  font-size: 7px;
+  letter-spacing: 0.6px;
+}
+
+.applytrack-mark {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.mark-applied { background: #8bb8ff; }
+.mark-interview { background: #e5c87d; }
+.mark-saved { background: #a8e6c1; }
+
+.applytrack-decoration {
+  position: absolute;
+  right: 10%;
+  bottom: 22%;
+  color: #a8e6c114;
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: -6px;
+}
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid #a8e6c13b;
+  border-radius: 999px;
+  color: var(--project-accent);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.project-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--project-accent);
+  box-shadow: 0 0 10px var(--project-accent);
+}
+
 /* JEJAKIN VISUAL */
 
 .project-art {

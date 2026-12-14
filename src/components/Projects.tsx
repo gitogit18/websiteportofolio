@@ -18,7 +18,7 @@ function Projects() {
             </p>
           </div>
 
-          <span className="project-count">04 PROJECTS</span>
+          <span className="project-count">05 PROJECTS</span>
         </div>
 
         <div className="project-grid">
@@ -235,6 +235,55 @@ function Projects() {
                 View Repository
                 <ArrowUpRight size={15} />
               </a>
+            </div>
+          </article>
+
+          {/* ApplyTrack */}
+          <article className="project-card project-applytrack" data-scroll-reveal>
+            <div className="project-visual">
+              <span className="project-number">05 / IN PROGRESS</span>
+              <div className="applytrack-art">
+                <div className="applytrack-board">
+                  <div className="applytrack-board-heading">
+                    <span>APPLICATIONS</span>
+                    <span className="applytrack-board-count">03</span>
+                  </div>
+                  <div className="applytrack-row">
+                    <i className="applytrack-mark mark-applied" />
+                    <span />
+                    <b>APPLIED</b>
+                  </div>
+                  <div className="applytrack-row">
+                    <i className="applytrack-mark mark-interview" />
+                    <span />
+                    <b>INTERVIEW</b>
+                  </div>
+                  <div className="applytrack-row">
+                    <i className="applytrack-mark mark-saved" />
+                    <span />
+                    <b>SAVED</b>
+                  </div>
+                </div>
+                <span className="applytrack-decoration">AT.</span>
+              </div>
+              <span className="project-category">JOB SEARCH ORGANIZER</span>
+            </div>
+
+            <div className="project-info">
+              <div className="project-title-row">
+                <h3>ApplyTrack</h3>
+                <span className="project-status"><i /> In Progress</span>
+              </div>
+
+              <p>
+                A job search companion for saving opportunities and keeping
+                application details, updates, and interview stages organized
+                in one place.
+              </p>
+
+              <div className="tech-stack">
+                <span>Currently building</span>
+              </div>
             </div>
           </article>
 
